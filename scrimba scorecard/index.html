@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Scoreboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="scoreboard-container">
+        <div class="scoreboard">
+            <div class="team-section">
+                <h1 class="team-title">HOME</h1>
+                <div class="score-display">
+                    <div class="score" id="score-h">0</div>
+                </div>
+                <div class="button-row">
+                    <button class="score-btn" onclick="addScoreHome(1)">+1</button>
+                    <button class="score-btn" onclick="addScoreHome(2)">+2</button>
+                    <button class="score-btn" onclick="addScoreHome(3)">+3</button>
+                </div>
+            </div>
+
+            <div class="team-section">
+                <h1 class="team-title">GUEST</h1>
+                <div class="score-display">
+                    <div class="score" id="score-g">0</div>
+                </div>
+                <div class="button-row">
+                    <button class="score-btn" onclick="addScoreGuest(1)">+1</button>
+                    <button class="score-btn" onclick="addScoreGuest(2)">+2</button>
+                    <button class="score-btn" onclick="addScoreGuest(3)">+3</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="reset-btn" onclick="resetScore()">Reset Game</button>
+            <button class="reset-btn" onclick="resetScoreHome()">Reset Home</button>
+            <button class="reset-btn" onclick="resetScoreGuest()">Reset Guest</button>
+        </div>
+    </div>
+</body>
+</html>

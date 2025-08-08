@@ -1,0 +1,255 @@
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Main container */
+.scoreboard-container {
+    background: #34495e;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 3px solid #4a6741;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Scoreboard layout */
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    align-items: center;
+}
+
+.team-section {
+    text-align: center;
+    flex: 1;
+}
+
+/* Team titles */
+.team-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ecf0f1;
+    margin-bottom: 30px;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Score display */
+.score-display {
+    background: #000;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 2px solid #34495e;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.score-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.03) 2px,
+        rgba(255, 255, 255, 0.03) 4px
+    );
+    pointer-events: none;
+}
+
+.score {
+    font-size: 6rem;
+    font-weight: bold;
+    color: #ff6b6b;
+    font-family: 'Courier New', monospace;
+    text-shadow: 
+        0 0 10px #ff6b6b,
+        0 0 20px #ff6b6b,
+        0 0 30px #ff6b6b;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+/* Button layout */
+.button-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Score buttons */
+.score-btn {
+    background: linear-gradient(145deg, #4a6741, #3a5235);
+    border: 2px solid #5a7751;
+    border-radius: 12px;
+    color: #ecf0f1;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 15px 25px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.score-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.score-btn:hover {
+    background: linear-gradient(145deg, #5a7751, #4a6741);
+    border-color: #6a8761;
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.score-btn:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.score-btn:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(145deg, #3a5235, #2a4225);
+}
+
+.score-btn:focus {
+    outline: none;
+    box-shadow: 
+        0 0 0 3px rgba(90, 119, 81, 0.5),
+        0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Controls section */
+.controls {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* Reset buttons */
+.reset-btn {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    border: 2px solid #e74c3c;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 12px 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    margin: 0 10px;
+}
+
+.reset-btn:hover {
+    background: linear-gradient(145deg, #c0392b, #a93226);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.reset-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .scoreboard {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .team-title {
+        font-size: 2rem;
+    }
+
+    .score {
+        font-size: 4rem;
+    }
+
+    .score-btn {
+        font-size: 1.4rem;
+        padding: 12px 20px;
+    }
+
+    .button-row {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .scoreboard-container {
+        padding: 20px;
+    }
+
+    .team-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .score {
+        font-size: 3rem;
+    }
+
+    .score-btn {
+        font-size: 1.2rem;
+        padding: 10px 15px;
+    }
+
+    .reset-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+        margin: 5px;
+    }
+}
+
+/* Hover animations for score display */
+.score:hover {
+    transform: scale(1.05);
+    text-shadow: 
+        0 0 15px #ff6b6b,
+        0 0 25px #ff6b6b,
+        0 0 35px #ff6b6b,
+        0 0 45px #ff6b6b;
+}
